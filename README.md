@@ -4,6 +4,8 @@
 
 A Cities: Skylines II mod that raises high-voltage power lines from 400 MW to 100,000 MW, so a single line can carry everything a city produces.
 
+**[Get it on Paradox Mods](https://mods.paradoxplaza.com/mods/170389/Windows)**
+
 ## Why
 
 High-voltage lines are capped at 400 MW each. A growing city ends up with bundles of parallel lines whose only job is moving power from one side of the map to the other. Water and sewage pipes never had that problem, because the game gives them a capacity so large it is never reached. This mod does the same for transmission lines.

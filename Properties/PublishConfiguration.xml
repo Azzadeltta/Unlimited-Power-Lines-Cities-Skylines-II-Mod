@@ -1,6 +1,6 @@
 <Publish>
 	<!--Id must be set in order to update an existing mod. Leave empty when publishing for the first time; Paradox Mods assigns it-->
-	<ModId Value="" />
+	<ModId Value="170389" />
 	<!--Name of the mod to display to players-->
 	<DisplayName Value="Unlimited Power Lines" />
 	<!--Short description of the mod-->
