@@ -1,0 +1,138 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>UnlimitedPowerLines</AssemblyName>
+    <RootNamespace>UnlimitedPowerLines</RootNamespace>
+    <Version>1.0.0</Version>
+    <OutputType>Library</OutputType>
+    <!-- Same target and language level as the official CS2 mod template (Mod.props). -->
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Configurations>Debug;Release</Configurations>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>portable</DebugType>
+    <!-- Write neutral paths (/_/...) into the DLL and its debug file instead of the folder
+         the project happens to be built in, which would include the builder's user name. -->
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <!-- Metadata used when publishing to Paradox Mods. -->
+    <PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
+  </PropertyGroup>
+
+  <!--
+    Machine paths. If the game is not in the default Steam location, either pass
+    -p:GamePath="..." on the command line, or create LocalPaths.props next to this file
+    (it is not in source control):
+
+      <Project>
+        <PropertyGroup>
+          <GamePath>D:\path\to\Cities Skylines II</GamePath>
+        </PropertyGroup>
+      </Project>
+
+    The CSII_MANAGEDPATH / CSII_LOCALMODSPATH user variables created by the in-game
+    toolchain are also honoured.
+  -->
+  <Import Project="LocalPaths.props" Condition="Exists('LocalPaths.props')" />
+
+  <PropertyGroup>
+    <GamePath Condition="'$(GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Cities Skylines II</GamePath>
+    <ManagedPath Condition="'$(CSII_MANAGEDPATH)' != ''">$(CSII_MANAGEDPATH)</ManagedPath>
+    <ManagedPath Condition="'$(ManagedPath)' == ''">$(GamePath)\Cities2_Data\Managed</ManagedPath>
+    <LocalModsPath Condition="'$(CSII_LOCALMODSPATH)' != ''">$(CSII_LOCALMODSPATH)</LocalModsPath>
+    <LocalModsPath Condition="'$(LocalModsPath)' == ''">$(USERPROFILE)\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods</LocalModsPath>
+    <!-- The mod's files exactly as they are uploaded to Paradox Mods. Stays inside the project. -->
+    <ContentDir>$(MSBuildProjectDirectory)\dist\$(AssemblyName)</ContentDir>
+    <!-- Only used with -p:DeployLocal=true. -->
+    <DeployDir>$(LocalModsPath)\$(AssemblyName)</DeployDir>
+  </PropertyGroup>
+
+  <!--
+    Compile against the base class library the game itself ships (Unity's Mono BCL in
+    Managed\) instead of a .NET Framework targeting pack. Nothing is downloaded, and the
+    mod is built against exactly the assemblies of the installed game version.
+  -->
+  <PropertyGroup>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <NoStdLib>true</NoStdLib>
+    <FrameworkPathOverride>$(ManagedPath)</FrameworkPathOverride>
+    <AssemblySearchPaths>$(ManagedPath);$(AssemblySearchPaths)</AssemblySearchPaths>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Base class library (from the game) -->
+    <Reference Include="mscorlib" Private="false" />
+    <Reference Include="netstandard" Private="false" />
+    <Reference Include="System" Private="false" />
+    <Reference Include="System.Core" Private="false" />
+    <!-- Game and engine. Private=false: never copy these next to the mod. -->
+    <Reference Include="Game" Private="false" />
+    <Reference Include="Colossal.Core" Private="false" />
+    <Reference Include="Colossal.Logging" Private="false" />
+    <Reference Include="Colossal.Mathematics" Private="false" />
+    <Reference Include="Colossal.IO.AssetDatabase" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" Private="false" />
+    <Reference Include="Unity.Burst" Private="false" />
+    <Reference Include="Unity.Collections" Private="false" />
+    <Reference Include="Unity.Entities" Private="false" />
+    <Reference Include="Unity.Mathematics" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGamePath" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(ManagedPath)\Game.dll')" Text="Game.dll not found in '$(ManagedPath)'. Pass -p:GamePath=&quot;path to Cities Skylines II&quot;." />
+  </Target>
+
+  <!-- Collect the mod's files in dist\, the folder that is uploaded when publishing. -->
+  <Target Name="StageModContent" AfterTargets="Build">
+    <ItemGroup>
+      <ModFiles Include="$(TargetDir)$(AssemblyName).dll;$(TargetDir)$(AssemblyName).pdb" />
+    </ItemGroup>
+    <RemoveDir Directories="$(ContentDir)" />
+    <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(ContentDir)" />
+    <Message Text="Mod files are in $(ContentDir)" Importance="high" />
+  </Target>
+
+  <!--
+    Optional, for testing an edit in the game before publishing it:
+
+      dotnet build -c Release -p:DeployLocal=true
+
+    This copies the build into the game's local Mods folder. The published copy from the
+    playset is the same mod, and the game does not load two copies of one mod, so turn the
+    published one off in the playset while testing, and delete the local folder afterwards.
+  -->
+  <Target Name="DeployToLocalMods" AfterTargets="StageModContent" Condition="'$(DeployLocal)' == 'true'">
+    <RemoveDir Directories="$(DeployDir)" />
+    <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(DeployDir)" />
+    <Message Text="Also copied to the game's local Mods folder: $(DeployDir)" Importance="high" />
+  </Target>
+
+  <!--
+    Publishing to Paradox Mods with the publisher that ships with the game. It signs in with
+    the Paradox account you are logged into in the game, so no credentials are passed here.
+
+      First release:        dotnet publish -c Release -p:PublishProfile=PublishNewMod
+      New version:          dotnet publish -c Release -p:PublishProfile=PublishNewVersion
+      Description/icon only: dotnet publish -c Release -p:PublishProfile=UpdatePublishedConfiguration
+
+    Add -p:ModPublisherDryRun=true to build and print the publisher command without uploading.
+  -->
+  <PropertyGroup>
+    <ModPublisherPath Condition="'$(CSII_MODPUBLISHERPATH)' != ''">$(CSII_MODPUBLISHERPATH)</ModPublisherPath>
+    <ModPublisherPath Condition="'$(ModPublisherPath)' == ''">$(GamePath)\Cities2_Data\Content\Game\.ModdingToolchain\ModPublisher\ModPublisher.exe</ModPublisherPath>
+  </PropertyGroup>
+
+  <Target Name="RunModPublisher" AfterTargets="Publish">
+    <PropertyGroup>
+      <PublishConfigurationFullPath>$(MSBuildProjectDirectory)\$(PublishConfigurationPath)</PublishConfigurationFullPath>
+      <ModPublisherArgs>"$(ModPublisherPath)" $(ModPublisherCommand) "$(PublishConfigurationFullPath)" -c "$(ContentDir)" -v</ModPublisherArgs>
+    </PropertyGroup>
+    <Error Condition="'$(ModPublisherCommand)' == ''" Text="No publisher command. Use a publish profile, for example -p:PublishProfile=PublishNewMod" />
+    <Error Condition="!Exists('$(ModPublisherPath)')" Text="Mod publisher not found at '$(ModPublisherPath)'." />
+    <Error Condition="!Exists('$(PublishConfigurationFullPath)')" Text="Publish configuration not found at '$(PublishConfigurationFullPath)'." />
+    <Message Text="Mod publisher: $(ModPublisherArgs)" Importance="high" />
+    <Message Condition="'$(ModPublisherDryRun)' == 'true'" Text="Dry run: nothing was uploaded." Importance="high" />
+    <Exec Condition="'$(ModPublisherDryRun)' != 'true'" Command="$(ModPublisherArgs)" WorkingDirectory="$(MSBuildProjectDirectory)" LogStandardErrorAsError="true" />
+  </Target>
+
+</Project>

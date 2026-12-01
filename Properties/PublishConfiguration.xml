@@ -1,0 +1,66 @@
+<Publish>
+	<!--Id must be set in order to update an existing mod. Leave empty when publishing for the first time; Paradox Mods assigns it-->
+	<ModId Value="" />
+	<!--Name of the mod to display to players-->
+	<DisplayName Value="Unlimited Power Lines" />
+	<!--Short description of the mod-->
+	<ShortDescription Value="High-voltage power lines carry 100,000 MW instead of 400 MW, so they never bottleneck. One line is enough for any city." />
+	<!--Long description of the mod. Supports a minimal markdown subset-->
+	<LongDescription>
+# Unlimited Power Lines
+
+High-voltage power lines are limited to 400 MW each, so a growing city ends up with bundles of parallel lines whose only job is moving power from one side of the map to the other. Water and sewage pipes never had that problem.
+
+This mod raises high-voltage lines to 100,000 MW, 250 times the normal limit. In practice a single line can carry everything you produce.
+
+## What it does
+- Raises high-voltage power lines and high-voltage ground cables from 400 MW to 100,000 MW
+- Works on existing cities. Lines you have already built are updated when the save loads
+- Fixes the electricity overlay for these lines. The flow animation on a high-voltage line shows its share of the city's power production, so a line carrying everything you generate runs at full speed
+- No settings and no UI. Install it and transmission lines stop being a bottleneck
+- Low-voltage cables and roads are left unchanged
+
+## How it works
+Each time a game loads, the mod writes the new capacity into the high-voltage line prefabs. The game then refreshes every existing line from those prefabs.
+
+The change is not permanent. Remove the mod and the original limits come back the next time the city loads.
+
+## Compatibility
+- Built for game version 1.6.4f1
+- Safe to add to or remove from an existing save
+- May conflict with other mods that change power line capacity
+
+## Patch notes
+Version 1.0.0
+- High-voltage power lines and ground cables carry 100,000 MW instead of 400 MW
+- Works on existing cities: lines already built are updated when the save loads
+- Electricity overlay: flow on a high-voltage line is drawn as its share of the city's power production, so busy lines no longer look idle or run backwards
+- Low-voltage cables and roads are unchanged
+	</LongDescription>
+	<!--Thumbnail-->
+	<Thumbnail Value="Properties/Thumbnail.png" />
+	<!--Screenshot, can be set multiple times-->
+	<!--<Screenshot Value="Properties/Screenshot1.png" />-->
+	<!--Tag, can be set multiple times. At least one is required-->
+	<Tag Value="Code Mod" />
+	<!--AI disclosure. The allowed AiTag values come from Paradox Mods at publish time; an unknown
+	    value makes the publisher print the available ones. Disclosure is free text, max 1000 characters-->
+	<!--<AiTag Value="" />-->
+	<Disclosure Value="The code and the thumbnail of this mod were created with an AI assistant (Claude), directed and tested in game by the author." />
+	<!--Link to the forum post where the mod can be discussed-->
+	<!--<ForumLink Value="" />-->
+	<!--Version of the mod-->
+	<ModVersion Value="1.0.0" />
+	<!--Recommended version of the base game to use the mod-->
+	<GameVersion Value="1.6.*" />
+	<!--Change log for new version. Single line or multi line. Supports a minimal markdown subset-->
+	<ChangeLog>
+Version 1.0.0
+- High-voltage power lines and ground cables carry 100,000 MW instead of 400 MW
+- Works on existing cities: lines already built are updated when the save loads
+- Electricity overlay: flow on a high-voltage line is drawn as its share of the city's power production, so busy lines no longer look idle or run backwards
+- Low-voltage cables and roads are unchanged
+	</ChangeLog>
+	<!--External link, can be set multiple times. Supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
+	<!--<ExternalLink Type="github" Url="" />-->
+</Publish>
