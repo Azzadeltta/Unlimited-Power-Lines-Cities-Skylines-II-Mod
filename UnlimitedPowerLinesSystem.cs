@@ -12,7 +12,7 @@ namespace UnlimitedPowerLines
     /// Rewrites the capacity of electricity connection prefabs right before every game load.
     /// </summary>
     /// <remarks>
-    /// Why "before every load" is the right moment (verified against game 1.6.4f1):
+    /// Why "before every load" is the right moment (verified against game 1.6.4f1 and 1.7.0f1):
     ///
     ///   GameManager.LoadSimulationData
     ///     1. onGamePreload                      - we patch the prefabs here

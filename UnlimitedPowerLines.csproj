@@ -3,7 +3,7 @@
   <PropertyGroup>
     <AssemblyName>UnlimitedPowerLines</AssemblyName>
     <RootNamespace>UnlimitedPowerLines</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <OutputType>Library</OutputType>
     <!-- Same target and language level as the official CS2 mod template (Mod.props). -->
     <TargetFramework>net48</TargetFramework>

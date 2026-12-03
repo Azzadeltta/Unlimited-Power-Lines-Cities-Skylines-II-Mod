@@ -23,9 +23,19 @@ High-voltage lines are capped at 400 MW each. A growing city ends up with bundle
 - **No settings and no UI.** It is either installed or not.
 - **Reversible.** Remove the mod and the original limits come back the next time the city loads.
 
+## Screenshots
+
+![Power line tooltip showing a capacity of 100,000 MW](Properties/Screenshots/01-power-line-capacity.png)
+
+![Power plants feeding shared high-voltage lines, in the electricity view](Properties/Screenshots/02-power-plant-grid.png)
+
+![Eight power plants connected to one line corridor, seen from above](Properties/Screenshots/03-plants-overview.png)
+
+![Transmission towers carrying power away from the plants](Properties/Screenshots/04-transmission-towers.png)
+
 ## Compatibility
 
-- Built and tested on game version 1.6.4f1.
+- Built and tested on game version 1.7.0f1.
 - Safe to add to or remove from an existing save.
 - May conflict with other mods that change power line capacity or redraw the electricity overlay.
 
@@ -57,6 +67,9 @@ The mod's files end up in `dist\UnlimitedPowerLines`.
 To try a build in the game, add `-p:DeployLocal=true`. This also copies it into the game's local `Mods` folder. If you are subscribed to the published mod, turn it off in your playset first, because the game does not load two copies of the same mod.
 
 ## Changelog
+
+**1.0.1**
+- Updated for game version 1.7.0. No gameplay changes.
 
 **1.0.0**
 - High-voltage power lines and ground cables carry 100,000 MW instead of 400 MW

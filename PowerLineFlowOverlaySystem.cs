@@ -24,7 +24,8 @@ namespace UnlimitedPowerLines
     ///
     /// FillEdgeSamples, AddTempFlow and FillNodeSamples are ports of the game's
     /// LaneColorJob.FillEdgeFlow, AddTempFlow and FillNodeFlow for electricity
-    /// (game 1.6.4f1). Only display data is written: SubFlow and LaneColor.
+    /// (checked against game 1.6.4f1 and 1.7.0f1, where that code is identical). Only display
+    /// data is written: SubFlow and LaneColor.
     /// </remarks>
     public partial class PowerLineFlowOverlaySystem : GameSystemBase
     {

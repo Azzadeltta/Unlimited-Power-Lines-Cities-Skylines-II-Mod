@@ -26,11 +26,14 @@ Each time a game loads, the mod writes the new capacity into the high-voltage li
 The change is not permanent. Remove the mod and the original limits come back the next time the city loads.
 
 ## Compatibility
-- Built for game version 1.6.4f1
+- Built for game version 1.7.0f1
 - Safe to add to or remove from an existing save
 - May conflict with other mods that change power line capacity
 
 ## Patch notes
+Version 1.0.1
+- Updated for game version 1.7.0. No gameplay changes
+
 Version 1.0.0
 - High-voltage power lines and ground cables carry 100,000 MW instead of 400 MW
 - Works on existing cities: lines already built are updated when the save loads
@@ -40,7 +43,10 @@ Version 1.0.0
 	<!--Thumbnail-->
 	<Thumbnail Value="Properties/Thumbnail.png" />
 	<!--Screenshot, can be set multiple times-->
-	<!--<Screenshot Value="Properties/Screenshot1.png" />-->
+	<Screenshot Value="Properties/Screenshots/01-power-line-capacity.png" />
+	<Screenshot Value="Properties/Screenshots/02-power-plant-grid.png" />
+	<Screenshot Value="Properties/Screenshots/03-plants-overview.png" />
+	<Screenshot Value="Properties/Screenshots/04-transmission-towers.png" />
 	<!--Tag, can be set multiple times. At least one is required-->
 	<Tag Value="Code Mod" />
 	<!--AI disclosure. The allowed AiTag values come from Paradox Mods at publish time; an unknown
@@ -50,16 +56,14 @@ Version 1.0.0
 	<!--Link to the forum post where the mod can be discussed-->
 	<!--<ForumLink Value="" />-->
 	<!--Version of the mod-->
-	<ModVersion Value="1.0.0" />
+	<ModVersion Value="1.0.1" />
 	<!--Recommended version of the base game to use the mod-->
-	<GameVersion Value="1.6.*" />
+	<GameVersion Value="1.7.*" />
 	<!--Change log for new version. Single line or multi line. Supports a minimal markdown subset-->
 	<ChangeLog>
-Version 1.0.0
-- High-voltage power lines and ground cables carry 100,000 MW instead of 400 MW
-- Works on existing cities: lines already built are updated when the save loads
-- Electricity overlay: flow on a high-voltage line is drawn as its share of the city's power production, so busy lines no longer look idle or run backwards
-- Low-voltage cables and roads are unchanged
+Version 1.0.1
+- Updated for game version 1.7.0
+- No gameplay changes
 	</ChangeLog>
 	<!--External link, can be set multiple times. Supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
 	<!--<ExternalLink Type="github" Url="" />-->
