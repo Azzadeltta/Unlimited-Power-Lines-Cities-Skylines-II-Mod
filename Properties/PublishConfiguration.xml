@@ -54,7 +54,7 @@ Version 1.0.0
 	<!--<AiTag Value="" />-->
 	<Disclosure Value="The code and the thumbnail of this mod were created with an AI assistant (Claude), directed and tested in game by the author." />
 	<!--Link to the forum post where the mod can be discussed-->
-	<!--<ForumLink Value="" />-->
+	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/unlimited-power-lines-mod-discussion.1952951/" />
 	<!--Version of the mod-->
 	<ModVersion Value="1.0.1" />
 	<!--Recommended version of the base game to use the mod-->
@@ -66,5 +66,5 @@ Version 1.0.1
 - No gameplay changes
 	</ChangeLog>
 	<!--External link, can be set multiple times. Supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
-	<!--<ExternalLink Type="github" Url="" />-->
+	<ExternalLink Type="github" Url="https://github.com/Azzadeltta/Unlimited-Power-Lines-Cities-Skylines-II-Mod" />
 </Publish>

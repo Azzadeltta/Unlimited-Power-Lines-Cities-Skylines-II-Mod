@@ -6,6 +6,8 @@ A Cities: Skylines II mod that raises high-voltage power lines from 400 MW to 10
 
 **[Get it on Paradox Mods](https://mods.paradoxplaza.com/mods/170389/Windows)**
 
+Questions, feedback and problem reports go in the [discussion thread on the Paradox forum](https://forum.paradoxplaza.com/forum/threads/unlimited-power-lines-mod-discussion.1952951/).
+
 ## Why
 
 High-voltage lines are capped at 400 MW each. A growing city ends up with bundles of parallel lines whose only job is moving power from one side of the map to the other. Water and sewage pipes never had that problem, because the game gives them a capacity so large it is never reached. This mod does the same for transmission lines.
