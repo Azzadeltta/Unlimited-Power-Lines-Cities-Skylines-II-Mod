@@ -30,6 +30,9 @@ The change is not permanent. Remove the mod and the original limits come back th
 - Safe to add to or remove from an existing save
 - May conflict with other mods that change power line capacity
 
+## Credits
+The code and the icon were created with an AI assistant (Claude), directed and tested in game by the author.
+
 ## Patch notes
 Version 1.0.1
 - Updated for game version 1.7.0. No gameplay changes
